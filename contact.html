@@ -1,4 +1,3 @@
-
 <!--
   CIT2011 Web Programming – Group Project
   Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
@@ -10,118 +9,138 @@
     Cobran [Surname] – [ID] – [Lab day/time]
 -->
 
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mount Alvernia High School | Contact Us</title>
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mount Alvernia High School | Contact Us</title>
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <!-- School Header -->
+        <header>
+            <div class="school-branding">
+                <img
+                    src="images/school-logo.jpg"
+                    alt="Mount Alvernia High School Crest"
+                    class="school-logo"
+                />
+                <h1>Mount Alvernia High School</h1>
+                <p class="motto"><em>Ad Astra Per Aspera</em></p>
+            </div>
+            <p class="school-location">Montego Bay, St. James, Jamaica</p>
+        </header>
 
-  <!-- School Header -->
-  <header>
-    <h1>Mount Alvernia High School</h1>
-    <p>Montego Bay, St. James, Jamaica</p>
-  </header>
+        <!-- Navigation -->
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html" class="active" aria-current="page"
+                >Contact Us</a
+            >
+            <a href="login.html">Portal Login</a>
+        </nav>
 
-  <!-- Navigation -->
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="login.html">Portal Login</a>
-  </nav>
+        <!-- Main Content -->
+        <main>
+            <section id="contact-intro">
+                <h2>Contact Us</h2>
+                <p>
+                    Have a question or need more information? Please use the
+                    contact details or enquiry form below to get in touch.
+                </p>
+            </section>
 
-  <!-- Main Content -->
-  <main>
-    <section id="contact-intro">
-      <h2>Contact Us</h2>
-      <p>
-        Have a question or need more information?
-        Please use the contact details or enquiry form
-        below to get in touch.
-      </p>
-    </section>
+            <!-- School Contact Information -->
+            <section id="contact-details">
+                <h2>School Contact Information</h2>
 
+                <h3>Address</h3>
+                <p>
+                    Mount Alvernia High School<br />
+                    2 Queen's Drive<br />
+                    Montego Bay, St. James<br />
+                    Jamaica
+                </p>
 
-<!-- School Contact Information -->
-<section id="contact-details">
-  <h2>School Contact Information</h2>
+                <h3>Telephone</h3>
+                <p>To be confirmed</p>
 
-  <h3>Address</h3>
-  <p>
-    Mount Alvernia High School<br>
-    2 Queen's Drive<br>
-    Montego Bay, St. James<br>
-    Jamaica
-  </p>
+                <h3>Email</h3>
+                <p>To be confirmed</p>
 
-  <h3>Telephone</h3>
-  <p>To be confirmed</p>
+                <h3>Office Hours</h3>
+                <p>To be confirmed</p>
+            </section>
 
-  <h3>Email</h3>
-  <p>To be confirmed</p>
+            <!-- Contact Form Section -->
+            <section id="contact-form-section">
+                <h2>Send Us a Message</h2>
 
-  <h3>Office Hours</h3>
-  <p>To be confirmed</p>
-</section>
+                <form id="contact-form">
+                    <label for="full-name">Full Name:</label>
+                    <input
+                        type="text"
+                        id="full-name"
+                        name="fullName"
+                        pattern="[A-Za-z\s'\-]{2,50}"
+                        title="Enter 2 to 50 letters, spaces, hyphens or apostrophes."
+                        required
+                    />
 
+                    <label for="email">Email Address:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                        required
+                    />
 
-<!-- Contact Form Section -->
-<section id="contact-form-section">
-  <h2>Send Us a Message</h2>
+                    <label for="phone">Phone Number (Optional):</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        pattern="(876|658)-[0-9]{3}-[0-9]{4}"
+                        placeholder="876-123-4567"
+                    />
 
-  <form id="contact-form">
+                    <label for="subject">Subject:</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Select a Subject</option>
+                        <option value="admissions">Admissions</option>
+                        <option value="academics">Academics</option>
+                        <option value="activities">School Activities</option>
+                        <option value="general">General Enquiry</option>
+                    </select>
 
-    <label for="full-name">Full Name:</label>
-    <input type="text" id="full-name" name="fullName"
-      pattern="[A-Za-z\s'\-]{2,50}"
-      title="Enter 2 to 50 letters, spaces, hyphens or apostrophes."
-      required>
+                    <label for="message">Message:</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        minlength="10"
+                        maxlength="500"
+                        required
+                    ></textarea>
 
-    <label for="email">Email Address:</label>
-    <input type="email" id="email" name="email"
-      pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
-      required>
+                    <button type="submit">Send Message</button>
 
-    <label for="phone">Phone Number (Optional):</label>
-    <input type="tel" id="phone" name="phone"
-      pattern="(876|658)-[0-9]{3}-[0-9]{4}"
-      placeholder="876-123-4567">
+                    <p id="form-message" role="status"></p>
+                </form>
+            </section>
+        </main>
 
-    <label for="subject">Subject:</label>
-    <select id="subject" name="subject" required>
-      <option value="">Select a Subject</option>
-      <option value="admissions">Admissions</option>
-      <option value="academics">Academics</option>
-      <option value="activities">School Activities</option>
-      <option value="general">General Enquiry</option>
-    </select>
+        <!-- Footer -->
+        <footer>
+            <p>
+                &copy; 2026 Mount Alvernia High School. 2 Queen’s Drive, Montego
+                Bay, St. James. CIT2011 Student Project.
+            </p>
+        </footer>
 
-    <label for="message">Message:</label>
-    <textarea id="message" name="message"
-      rows="5" minlength="10" maxlength="500"
-      required></textarea>
-
-    <button type="submit">Send Message</button>
-
-    <p id="form-message" role="status"></p>
-
-  </form>
-</section>
-
-
-  </main>
-
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2026 Mount Alvernia High School. CIT2011 Student Project.</p>
-  </footer>
-
-  <script src="js/contact.js"></script>
-
-</body>
+        <script src="js/contact.js"></script>
+    </body>
 </html>

@@ -238,4 +238,59 @@ a:focus-visible {
   text-align: center;
 }
 
+/* Responsive Contact Form */
+@media (max-width: 600px) {
+  #contact-form {
+    width: 100%;
+    margin: 15px auto;
+  }
+
+  #contact-form input,
+  #contact-form select,
+  #contact-form textarea,
+  #contact-form button {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #contact-form button {
+    width: 100%;
+  }
+}
+
+/* Active Navigation Link */
+nav a.active {
+  background-color: #ffffff;
+  color: #182945;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* School Crest */
+.school-logo {
+    width: 90px;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+
+/* School Branding Layout */
+.school-branding {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.school-logo {
+    width: 70px;
+    height: auto;
+    margin: 0;
+}
+
+
+
+
 
