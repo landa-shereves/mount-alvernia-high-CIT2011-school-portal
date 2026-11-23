@@ -312,3 +312,96 @@ nav a.active {
         background-color: white;
     }
 }
+
+/* Admin Dashboard */
+
+/* dashboard stats */
+#dashboard-overview .service-card p{
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* student registration form */
+#student-form{
+    max-width: 650px;
+    margin: 20px 0;
+}
+
+#student-form label, #student-registry > label{
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+#student-form input, #student-form select, #student-search, #cohort-filter{
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+
+/* form buttons */
+#student-form button{
+    padding: 11px 18px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#student-form #submit-btn{
+    background-color: var(--primary);
+    color: white;
+}
+
+#student-form #submit-btn:hover{
+    background-color: var(--primary-dark);
+}
+
+#student-form #cancel-btn{
+    background-color: #dddddd;
+    color: #333333;
+}
+
+/* validation message */
+.error-message{
+    display: block;
+    color: #c62828;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* student table buttons */
+.data-table button{
+    padding: 7px 10px;
+    margin: 3px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.data-table button[data-action="edit"]{
+    background-color: var(--primary);
+    color: white;
+}
+
+.data-table button[data-action="delete"]{
+    background-color: #c62828;
+    color: white;
+}
+
+/* responsive form */
+@media(max-width:600px){
+    #student-form{
+        width: 100%;
+    }
+
+    #student-form button{
+        width: 100%;
+    }
+}
