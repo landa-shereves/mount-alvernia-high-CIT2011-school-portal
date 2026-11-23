@@ -1,14 +1,22 @@
 /*
+CIT2011 Web Programming – Group Project
+  Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
+  Group Members:
+    Landa Shereves – 1808195 – Friday 7–9pm
+    Talia [Surname] – [ID] – [Lab day/time]
+    Tavia Gabbidon – 2502690 – Friday 7-9pm
+    Micah [Surname] – [ID] – [Lab day/time]
+    Cobran [Surname] – [ID] – [Lab day/time]
  * File: admin.js
- * Project: School Portal (CIT2011 Group Assignment)
- * School: <School Name>, <School Address>
+ * Project: CIT2011 Web Programming – Group Project
+ * School: Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
  * Group members (name, ID#, lab day/time):
- *   1. <Name> | <ID#> | <Day/Time>
- *   2. <Name> | <ID#> | <Day/Time>
- *   3. <Name> | <ID#> | <Day/Time>
- *   4. <Name> | <ID#> | <Day/Time>
- *   5. <Name> | <ID#> | <Day/Time>
- * Owner: Member 3 - Administration UI & connection to Database Manager
+ *   Landa Shereves – 1808195 – Friday 7–9pm
+ *   Talia [Surname] – [ID] – [Lab day/time]
+ *   Tavia Gabbidon – 2502690 – Friday 7-9pm
+ *   Micah [Surname] – [ID] – [Lab day/time]
+ *   Cobran [Surname] – [ID] – [Lab day/time]
+ * Owner: Member 3 - Administration UI & connecting auth.js to admin from to Database Manager
  * Purpose:  Used charged data keys to connect Admin to the db/storage to register and organized student details.
 */
 
