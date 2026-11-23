@@ -9,10 +9,7 @@
  *   4. <Name> | <ID#> | <Day/Time>
  *   5. <Name> | <ID#> | <Day/Time>
  * Owner: Member 3 - Administration UI & connection to Database Manager
- * Purpose: Shared data keys, sample data (arrays of objects) and helper
- *          functions. Other members use these keys directly and never
- *          keep separate copies of the data.
- * Load order: link this file BEFORE auth.js and any page script.
+ * Purpose:  Used charged data keys to connect Admin to the db/storage to register and organized student details.
 */
 
 
