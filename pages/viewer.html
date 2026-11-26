@@ -3,8 +3,171 @@
   Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
   Group Members:
     Landa Shereves – 1808195 – Friday 7–9pm
-    Talia [Surname] – [ID] – [Lab day/time]
+    Neve Griffiths – 2202933 – Friday 7–9pm
     Myia [Surname] – [ID] – [Lab day/time]
     Micah [Surname] – [ID] – [Lab day/time]
-    Cobran [Surname] – [ID] – [Lab day/time]
+    Khalil Cobran – 2305017 – Friday 7–9pm
 -->
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mount Alvernia High School | Report</title>
+        <link rel="stylesheet" href="../css/styles.css" />
+    </head>
+    <body>
+        <!-- School Header -->
+        <header>
+            <div class="school-branding">
+                <img
+                    src="../images/school-logo.jpg"
+                    alt="Mount Alvernia High School Crest"
+                    class="school-logo"
+                />
+                <h1>Mount Alvernia High School</h1>
+                <p class="motto"><em>Ad Astra Per Aspera</em></p>
+            </div>
+            <p class="school-location">Montego Bay, St. James, Jamaica</p>
+        </header>
+	 <nav>
+            <a href="index.html" class="active" aria-current="page">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="login.html">Portal Login</a>
+        </nav>
+
+    <section id="school-info">
+
+        <h2>Student Tuition Report</h2>
+	  <input type="text" id="search" placeholder="Search by Name or ID">
+
+	    <select id="classFilter" class="btn">
+    		<option value="">All Classes</option>
+		<option value="9A">9A</option>
+    		<option value="9B">9B</option>
+	    </select>
+
+	    <select id="cohortFilter" class="btn">
+    		<option value="">All Cohorts</option>
+    		<option value="Term 1">Term 1</option>
+    		<option value="Term 2">Term 2</option>
+   		<option value="Term 3">Term 3</option>
+	    </select>
+
+	    <select id="statusFilter" class="btn">
+   		<option value="">All Statuses</option>
+   		<option value="Paid">Paid</option>
+    		<option value="Pending">Pending</option>
+    		<option value="Outstanding">Outstanding</option>
+	    </select>
+
+	<button onclick="loadReport()" class="btn">Search</button>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Cohort</th>
+                    <th>Tuition</th>
+                    <th>Paid</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="reportTable"></tbody>
+        </table>
+        <div><button onclick="window.print()" class="btn">Print Report</button></div>
+    </section>
+
+       <script src="../js/finance.js"></script>
+
+    <script>
+        function loadReport() {
+
+    const data = getData();
+
+    const search =
+        document.getElementById("search")
+        .value
+        .toLowerCase();
+
+    const classFilter =
+        document.getElementById("classFilter").value;
+
+    const cohortFilter =
+        document.getElementById("cohortFilter").value;
+
+    const statusFilter =
+        document.getElementById("statusFilter").value;
+
+    const tbody =
+        document.getElementById("reportTable");
+
+    tbody.innerHTML = "";
+
+    data.students.forEach(student => {
+
+        const a = account(student);
+
+        if (
+            search &&
+            !student.studentName.toLowerCase().includes(search) &&
+            !student.studentId.toLowerCase().includes(search)
+        ) {
+            return;
+        }
+
+        if (
+            classFilter &&
+            student.className !== classFilter
+        ) {
+            return;
+        }
+
+        if (
+            cohortFilter &&
+            student.cohort !== cohortFilter
+        ) {
+            return;
+        }
+
+        if (
+            statusFilter &&
+            a.status !== statusFilter
+        ) {
+            return;
+        }
+
+        tbody.innerHTML += `
+        <tr>
+            <td>${student.studentId}</td>
+            <td>${student.studentName}</td>
+            <td>${student.className}</td>
+            <td>${student.cohort}</td>
+            <td>${student.tuition}</td>
+            <td>${a.paid}</td>
+            <td>${a.balance}</td>
+            <td>${a.status}</td>
+        </tr>`;
+    });
+
+    if (tbody.innerHTML === "") {
+        tbody.innerHTML = `
+        <tr>
+            <td colspan="8">
+                No students found
+            </td>
+        </tr>`;
+    }
+}
+
+loadReport();
+</script>
+
+</body>
+</html>
