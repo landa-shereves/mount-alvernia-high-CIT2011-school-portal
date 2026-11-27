@@ -1,5 +1,6 @@
+
 /*
-CIT2011 Web Programming – Group Project
+  CIT2011 Web Programming – Group Project
   Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
   Group Members:
     Landa Shereves – 1808195 – Friday 7–9pm
@@ -9,99 +10,151 @@ CIT2011 Web Programming – Group Project
     Cobran [Surname] – [ID] – [Lab day/time]
 */
 
+/*
+  Owner: Member 5 (Cobran) – Financial Ledger and Viewer
+  Purpose: Display student tuition records and filter them by
+           student name, ID, class, enrollment term and payment status.
+  Requires: storage.js and finance.js must load before search.js.
+*/
+
+// ---------- Display and filter student financial records ----------
+
 function displayStudents() {
+  const students = getData(STUDENTS_KEY);
 
-    const data = getData();
+  const searchInput = document.getElementById("search");
+  const classSelect = document.getElementById("classFilter");
+  const cohortSelect = document.getElementById("cohortFilter");
+  const statusSelect = document.getElementById("statusFilter");
+  const tbody = document.getElementById("students");
 
-    const search = document.getElementById("search")
-        .value
-        .toLowerCase();
+  // This function is only used on the ledger page.
+  if (
+    !searchInput ||
+    !classSelect ||
+    !cohortSelect ||
+    !statusSelect ||
+    !tbody
+  ) {
+    return;
+  }
 
-    const classFilter =
-        document.getElementById("classFilter").value;
+  const search = searchInput.value.toLowerCase().trim();
+  const classFilter = classSelect.value;
+  const cohortFilter = cohortSelect.value;
+  const statusFilter = statusSelect.value;
 
-    const cohortFilter =
-        document.getElementById("cohortFilter").value;
+  tbody.innerHTML = "";
 
-    const statusFilter =
-        document.getElementById("statusFilter").value;
+  let matchingStudents = 0;
 
-    const tbody =
-        document.getElementById("students");
+  students.forEach(function(student) {
+    const studentName =
+      student.firstName + " " + student.lastName;
 
-    tbody.innerHTML = "";
+    const financialAccount = account(student);
 
-    data.students.forEach(student => {
-
-        const a = account(student);
-
-        if (
-            search &&
-            !student.studentName.toLowerCase().includes(search) &&
-            !student.studentId.toLowerCase().includes(search)
-        ) {
-            return;
-        }
-
-        if (
-            classFilter &&
-            student.className !== classFilter
-        ) {
-            return;
-        }
-
-        if (
-            cohortFilter &&
-            student.cohort !== cohortFilter
-        ) {
-            return;
-        }
-
-        if (
-            statusFilter &&
-            a.status !== statusFilter
-        ) {
-            return;
-        }
-
-        tbody.innerHTML += `
-        <tr>
-            <td>${student.studentId}</td>
-            <td>${student.studentName}</td>
-            <td>${student.className}</td>
-            <td>${student.cohort}</td>
-            <td>${student.tuition}</td>
-            <td>${a.paid}</td>
-            <td>${a.balance}</td>
-            <td>${a.status}</td>
-        </tr>`;
-    });
-
-    if (tbody.innerHTML === "") {
-        tbody.innerHTML = `
-        <tr>
-            <td colspan="8">
-                No students found
-            </td>
-        </tr>`;
+    // Search by student name or student ID.
+    if (
+      search &&
+      !studentName.toLowerCase().includes(search) &&
+      !student.studentId.toLowerCase().includes(search)
+    ) {
+      return;
     }
-}
 
-function loadStudents() {
+    // Filter by class.
+    if (
+      classFilter &&
+      student.className !== classFilter
+    ) {
+      return;
+    }
 
-    const select =
-        document.getElementById("studentId");
+    // Filter by enrollment term.
+    if (
+      cohortFilter &&
+      student.enrollmentTerm !== cohortFilter
+    ) {
+      return;
+    }
 
-    select.innerHTML = "";
+    // Filter by calculated payment status.
+    if (
+      statusFilter &&
+      financialAccount.status !== statusFilter
+    ) {
+      return;
+    }
 
-    getData().students.forEach(student => {
+    matchingStudents++;
 
-        select.innerHTML += `
-        <option value="${student.studentId}">
-            ${student.studentName}
-        </option>`;
+    // Create a row using safe text insertion.
+    const row = document.createElement("tr");
+
+    const details = [
+      student.studentId,
+      studentName,
+      student.className,
+      student.enrollmentTerm,
+      "JMD " + Number(student.tuition).toLocaleString(),
+      "JMD " + financialAccount.paid.toLocaleString(),
+      "JMD " + financialAccount.balance.toLocaleString(),
+      financialAccount.status
+    ];
+
+    details.forEach(function(detail) {
+      const cell = document.createElement("td");
+      cell.textContent = detail;
+      row.appendChild(cell);
     });
+
+    tbody.appendChild(row);
+  });
+
+  // Show a message if no student matches the filters.
+  if (matchingStudents === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 8;
+    cell.textContent = "No students found";
+
+    row.appendChild(cell);
+    tbody.appendChild(row);
+  }
 }
 
-loadStudents();
-displayStudents();
+// ---------- Initialize the ledger ----------
+
+document.addEventListener("DOMContentLoaded", function() {
+  const ledgerTable = document.getElementById("students");
+
+  if (!ledgerTable) {
+    return;
+  }
+
+  // Display the current student financial records.
+  displayStudents();
+
+  // The finance.js file handles the payment student dropdown.
+  if (typeof loadPaymentStudents === "function") {
+    loadPaymentStudents();
+  }
+
+  // Refresh results when search text changes.
+  document.getElementById("search").addEventListener(
+    "input",
+    displayStudents
+  );
+
+  // Refresh results when a filter changes.
+  ["classFilter", "cohortFilter", "statusFilter"].forEach(
+    function(id) {
+      document.getElementById(id).addEventListener(
+        "change",
+        displayStudents
+      );
+    }
+  );
+});

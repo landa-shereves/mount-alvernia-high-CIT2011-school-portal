@@ -1,3 +1,4 @@
+
 <!--
   CIT2011 Web Programming – Group Project
   Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
@@ -8,3 +9,272 @@
     Micah [Surname] – [ID] – [Lab day/time]
     Cobran [Surname] – [ID] – [Lab day/time]
 -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mount Alvernia High School | Admin Dashboard</title>
+
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+  <!-- School Header -->
+  <header>
+    <div class="school-branding">
+      <img
+        src="../images/school-logo.jpg"
+        alt="Mount Alvernia High School Crest"
+        class="school-logo"
+      >
+      <h1>Mount Alvernia High School</h1>
+    </div>
+
+    <h2>Administrator Portal</h2>
+    <p class="school-location">
+      2 Queen's Drive, Montego Bay, St. James
+    </p>
+    <p class="motto"><em>Ad Astra Per Aspera</em></p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="admin-dashboard.html" class="active" aria-current="page">
+      Dashboard
+    </a>
+    <a href="#student-registry">Student Registry</a>
+    <a href="#academic-matrix">Academic Matrix</a>
+    <button type="button" id="logout-btn">Log Out</button>
+  </nav>
+
+  <main>
+
+    <!-- Dashboard Overview -->
+    <section id="dashboard-overview">
+      <h2>Welcome, <span id="admin-name"></span></h2>
+      <p>Manage student records and academic information.</p>
+
+      <div class="services-container">
+
+        <article class="service-card">
+          <h3>Total Students</h3>
+          <p id="total-students">0</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Active Students</h3>
+          <p id="active-students">0</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Inactive Students</h3>
+          <p id="inactive-students">0</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Student Registry -->
+    <section id="student-registry">
+      <h2>Student Registry</h2>
+      <h3>Register Students</h3>
+
+      <form id="student-form">
+
+        <label for="student-id-display">Student ID</label>
+        <input
+          type="text"
+          id="student-id-display"
+          readonly
+        >
+
+        <label for="first-name">First Name</label>
+        <input
+          type="text"
+          id="first-name"
+          minlength="2"
+          maxlength="30"
+          required
+        >
+        <small
+          id="first-name-error"
+          class="error-message"
+        ></small>
+
+        <label for="last-name">Last Name</label>
+        <input
+          type="text"
+          id="last-name"
+          minlength="2"
+          maxlength="30"
+          required
+        >
+        <small
+          id="last-name-error"
+          class="error-message"
+        ></small>
+
+        <label for="class-name">Class</label>
+        <select id="class-name" required>
+          <option value="">Select Class</option>
+          <option value="9A">9A</option>
+          <option value="9B">9B</option>
+        </select>
+        <small
+          id="class-name-error"
+          class="error-message"
+        ></small>
+
+        <label for="enrollment-term">Enrollment Cohort</label>
+        <select id="enrollment-term" required>
+          <option value="">Select Term</option>
+          <option value="term1">Term 1</option>
+          <option value="term2">Term 2</option>
+          <option value="term3">Term 3</option>
+        </select>
+        <small
+          id="enrollment-term-error"
+          class="error-message"
+        ></small>
+
+        <label for="academic-year">Academic Year</label>
+        <input
+          type="text"
+          id="academic-year"
+          value="2026/2027"
+          placeholder="2026/2027"
+          required
+        >
+        <small
+          id="academic-year-error"
+          class="error-message"
+        ></small>
+
+        <label for="tuition-amount">Tuition (JMD)</label>
+        <input
+          type="number"
+          id="tuition-amount"
+          value="30000"
+          min="1"
+          step="0.01"
+          required
+        >
+        <small
+          id="tuition-amount-error"
+          class="error-message"
+        ></small>
+
+        <label for="status">Student Status</label>
+        <select id="status" required>
+          <option value="">Select Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+        <small
+          id="status-error"
+          class="error-message"
+        ></small>
+
+        <button type="submit" id="register-btn" class="btn">
+          Register Student
+        </button>
+
+        <button type="button" id="cancel-btn" hidden>
+          Cancel
+        </button>
+
+        <p id="form-message" role="status"></p>
+
+      </form>
+
+      <!-- Search and Filter Students -->
+      <h2>Registered Students</h2>
+      <p>View and manage registered students.</p>
+
+      <label for="student-search">Search Students:</label>
+      <input
+        type="search"
+        id="student-search"
+        placeholder="Search by ID or name..."
+      >
+
+      <label for="cohort-filter">
+        Filter by Enrollment Cohort:
+      </label>
+      <select id="cohort-filter">
+        <option value="all">All Cohorts</option>
+        <option value="term1">Term 1</option>
+        <option value="term2">Term 2</option>
+        <option value="term3">Term 3</option>
+      </select>
+
+      <!-- Student Table -->
+      <div class="table-wrapper">
+        <table class="data-table">
+
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Class</th>
+              <th>Enrollment Term</th>
+              <th>Academic Year</th>
+              <th>Tuition</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="student-table-body">
+            <!-- Records from JavaScript -->
+          </tbody>
+
+        </table>
+      </div>
+
+      <p id="no-student-message" hidden>
+        No students found.
+      </p>
+
+    </section>
+
+    <!-- Academic Matrix -->
+    <section id="academic-matrix">
+      <h2>Academic Matrix</h2>
+
+      <p>
+        Manage and view academic records for registered students.
+      </p>
+
+      <p>
+        The Academic Matrix will display student grades
+        across their assigned subjects and academic terms.
+      </p>
+
+      <p id="matrix-message">
+        Academic Matrix section coming soon.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      &copy; 2026 Mount Alvernia High School.
+      CIT2011 Student Project.
+    </p>
+  </footer>
+
+  <!-- JavaScript Files -->
+  <script src="../js/db.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+
+</body>
+</html>

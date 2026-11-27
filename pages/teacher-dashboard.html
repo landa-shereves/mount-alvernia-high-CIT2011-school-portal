@@ -1,3 +1,4 @@
+
 <!--
   CIT2011 Web Programming – Group Project
   Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
@@ -8,134 +9,147 @@
     Micah [Surname] – [ID] – [Lab day/time]
     Cobran [Surname] – [ID] – [Lab day/time]
 -->
-    
+
 <!--
-	Owner: Member 4 (Micah) – Instructor Workflow Specialist
+  Owner: Member 4 (Micah) – Instructor Workflow Specialist
 -->
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Mount Alvernia High School | Teacher Dashboard</title>
-		<link rel="stylesheet" href="../css/styles.css" />
-	</head>
-	<body>
-		<!-- School Header -->
-		<header>
-			<div class="school-branding">
-				<img
-					src="../images/school-logo.jpg"
-					alt="Mount Alvernia High School Crest"
-					class="school-logo"
-				/>
-				<h1>Mount Alvernia High School</h1>
-				<p class="motto"><em>Ad Astra Per Aspera</em></p>
-			</div>
-			<p class="school-location">Montego Bay, St. James, Jamaica</p>
-		</header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mount Alvernia High School | Teacher Dashboard</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
 
-		<!-- Navigation -->
-		<nav>
-			<a href="../index.html">Home</a>
-			<a href="../about.html">About Us</a>
-			<a href="../contact.html">Contact Us</a>
-			<a href="teacher-dashboard.html" class="active" aria-current="page"
-				>Teacher Dashboard</a
-			>
-		</nav>
+<body>
+  <!-- School Header -->
+  <header>
+    <div class="school-branding">
+      <img
+        src="../images/school-logo.jpg"
+        alt="Mount Alvernia High School Crest"
+        class="school-logo"
+      >
+      <h1>Mount Alvernia High School</h1>
+    </div>
 
-		<main>
-			<!-- Welcome and logout -->
-			<section id="teacher-welcome">
-				<h2>Teacher Dashboard</h2>
-				<p>Logged in as <strong id="user-name"></strong></p>
-				<button type="button" id="logoutBtn" class="btn-button">Log Out</button>
-			</section>
+    <p class="motto"><em>Ad Astra Per Aspera</em></p>
+    <p class="school-location">
+      2 Queen's Drive, Montego Bay, St. James, Jamaica
+    </p>
+  </header>
 
-			<!-- Step 1-3: cascading filters -->
-			<section id="class-selection" class="no-print">
-				<h2>Select Subject and Class</h2>
-				<p>
-					Choose a subject first. Only the subjects you teach are listed. Then
-					choose a class to load its students.
-				</p>
+  <!-- Navigation -->
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About Us</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="teacher-dashboard.html" class="active" aria-current="page">
+      Teacher Dashboard
+    </a>
+  </nav>
 
-				<div class="filter-row">
-					<div class="filter-field">
-						<label for="subject-select">Subject</label>
-						<select id="subject-select"></select>
-					</div>
+  <main>
+    <!-- Welcome and logout -->
+    <section id="teacher-welcome" class="no-print">
+      <h2>Teacher Dashboard</h2>
+      <p>Logged in as <strong id="user-name"></strong></p>
+      <button type="button" id="logout-btn" class="btn">
+        Log Out
+      </button>
+    </section>
 
-					<div class="filter-field">
-						<label for="class-select">Class</label>
-						<select id="class-select" disabled></select>
-					</div>
+    <!-- Step 1-3: cascading filters -->
+    <section id="class-selection" class="no-print">
+      <h2>Select Subject and Class</h2>
+      <p>
+        Choose a subject first. Only the subjects you teach are listed.
+        Then choose a class to load its students.
+      </p>
 
-					<div class="filter-field">
-						<label for="term-select">Grading Term</label>
-						<select id="term-select">
-							<option value="Term 1">Term 1</option>
-							<option value="Term 2" selected>Term 2</option>
-							<option value="Term 3">Term 3</option>
-						</select>
-					</div>
-				</div>
-			</section>
+      <div class="filter-row">
+        <div class="filter-field">
+          <label for="subject-select">Subject</label>
+          <select id="subject-select"></select>
+        </div>
 
-			<!-- Grade entry -->
-			<section id="grade-entry" class="no-print" hidden>
-				<h2 id="grade-entry-title">Grade Entry</h2>
-				<p>
-					Enter whole numbers from 0 to 100. Average and letter grade update as
-					you type. Leave a student's row empty to skip them.
-				</p>
+        <div class="filter-field">
+          <label for="class-select">Class</label>
+          <select id="class-select" disabled></select>
+        </div>
 
-				<div class="table-wrapper">
-					<table class="data-table" id="grade-table">
-						<thead>
-							<tr>
-								<th>Student ID</th>
-								<th>Name</th>
-								<th>Test 1</th>
-								<th>Test 2</th>
-								<th>Assignment</th>
-								<th>Average</th>
-								<th>Grade</th>
-								<th>Report Card</th>
-							</tr>
-						</thead>
-						<tbody id="grade-table-body"></tbody>
-					</table>
-				</div>
+        <div class="filter-field">
+          <label for="term-select">Grading Term</label>
+          <select id="term-select">
+            <option value="Term 1">Term 1</option>
+            <option value="Term 2" selected>Term 2</option>
+            <option value="Term 3">Term 3</option>
+          </select>
+        </div>
+      </div>
+    </section>
 
-				<button type="button" id="save-grades-btn" class="btn-button">
-					Save Grades
-				</button>
-				<p id="grade-message" role="status"></p>
-			</section>
+    <!-- Grade entry -->
+    <section id="grade-entry" class="no-print" hidden>
+      <h2 id="grade-entry-title">Grade Entry</h2>
+      <p>
+        Enter whole numbers from 0 to 100. Average and letter grade
+        update as you type. Leave a student's row empty to skip them.
+      </p>
 
-			<!-- Report card output -->
-			<section id="report-card-section" hidden>
-				<div id="report-card-output"></div>
-				<button type="button" id="print-report-btn" class="btn-button">
-					Print Report Card
-				</button>
-			</section>
-		</main>
+      <div class="table-wrapper">
+        <table class="data-table" id="grade-table">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Test 1</th>
+              <th>Test 2</th>
+              <th>Assignment</th>
+              <th>Average</th>
+              <th>Grade</th>
+              <th>Report Card</th>
+            </tr>
+          </thead>
 
-		<!-- Footer -->
-		<footer>
-			<p>
-				&copy; 2026 Mount Alvernia High School. 2 Queen’s Drive, Montego Bay,
-				St. James. CIT2011 Student Project.
-			</p>
-		</footer>
+          <tbody id="grade-table-body"></tbody>
+        </table>
+      </div>
 
-		<!-- Load order matters: storage first, then auth, then this page -->
-		<script src="../js/storage.js"></script>
-		<script src="../js/auth.js"></script>
-		<script src="../js/teacher.js"></script>
-	</body>
+      <button type="button" id="save-grades-btn" class="btn">
+        Save Grades
+      </button>
+      <p id="grade-message" role="status"></p>
+    </section>
+
+    <!-- Report card output -->
+    <section id="report-card-section" hidden>
+      <div id="report-card-output"></div>
+
+      <button
+        type="button"
+        id="print-report-btn"
+        class="btn no-print"
+      >
+        Print Report Card
+      </button>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print">
+    <p>
+      &copy; 2026 Mount Alvernia High School.
+      2 Queen's Drive, Montego Bay, St. James.
+      CIT2011 Student Project.
+    </p>
+  </footer>
+
+  <!-- Load order matters: storage first, then auth, then this page -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/teacher.js"></script>
+</body>
 </html>
