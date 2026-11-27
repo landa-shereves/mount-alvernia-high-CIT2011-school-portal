@@ -71,7 +71,7 @@ if (contactForm) {
 
     // Display confirmation message
     formMessage.textContent =
-      "Thank you! Your enquiry has been recorded for this demonstration.";
+      "Thank you for your inquiry. Your message has been recorded.";
     formMessage.className = "success";
 
     // Clear the form

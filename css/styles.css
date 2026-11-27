@@ -87,11 +87,14 @@ header {
 
 .school-branding h1 {
     margin: 0;
-    font-size: 28px;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.2;
 }
 
 .school-logo {
-    width: 70px;
+    width: 100px;
     height: auto;
     flex-shrink: 0;
 }
@@ -824,3 +827,30 @@ textarea:focus-visible {
         display: none !important;
     }
 }
+
+
+/* ---------- Login Page Background ---------- */
+
+body.login-background main {
+    background-color: #f5f7fb;
+    background-image:
+        linear-gradient(
+            rgba(245, 247, 251, 0.75),
+            rgba(245, 247, 251, 0.75)
+        ),
+        url("../images/school-logo.jpg");
+
+    background-repeat: no-repeat;
+    background-position: center, 12% center;
+    background-size: auto, 420px;
+    min-height: 75vh;
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+    body.login-background main {
+        background-position: center, center;
+        background-size: auto, 280px;
+    }
+}
+
