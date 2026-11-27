@@ -1,14 +1,32 @@
 
 <!--
-  CIT2011 Web Programming – Group Project
-  Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
-  Group Members:
-    Landa Shereves – 1808195 – Friday 7–9pm
-    Talia [Surname] – [ID] – [Lab day/time]
-    Myia [Surname] – [ID] – [Lab day/time]
-    Micah [Surname] – [ID] – [Lab day/time]
-    Cobran [Surname] – [ID] – [Lab day/time]
+  UNIVERSITY OF TECHNOLOGY, JAMAICA
+  School of Computing and IT (SCIT)
+
+  Module Code: CIT2011
+  Module Name: Web Programming
+  Assignment: Group Assignment – School Portal Web Application
+  Project: Mount Alvernia High School Portal
+  School Address: 2 Queen's Drive, Montego Bay, St. James, Jamaica
+
+  Tutor: Ms Sirisha Badhika
+  Submission Date: November 27, 2026
+
+  GROUP MEMBERS:
+  Member 1: Landa Shereves  | 1808195 | Friday, 7–9 PM
+  Member 2: Neve Griffiths  | 2202933 | Friday, 7–9 PM
+  Member 3: Tavia Gabbidon  | 2502690 | Friday, 7–9 PM
+  Member 4: Micah Hall      | 2101829 | Friday, 7–9 PM
+  Member 5: Khalil Cobran   | 2305017 | Friday, 7–9 PM
+
+  File: admin-dashboard.html
+  Owner: Member 3 – Administrative Developer
+  Purpose: Provide student registration, records management,
+           enrollment filtering and Academic Matrix interfaces.
+
+  Technologies: HTML5, CSS3, JavaScript
 -->
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -243,23 +261,56 @@
 
     </section>
 
-    <!-- Academic Matrix -->
-    <section id="academic-matrix">
-      <h2>Academic Matrix</h2>
 
-      <p>
-        Manage and view academic records for registered students.
-      </p>
+<!-- Academic Matrix -->
+<section id="academic-matrix" class="dashboard-section">
+  <h2>Academic Matrix</h2>
+  <p>
+    View and manage student academic results
+    by class, subject and grading term.
+  </p>
 
-      <p>
-        The Academic Matrix will display student grades
-        across their assigned subjects and academic terms.
-      </p>
+  <div class="form-group">
+    <label for="matrix-class">Select Class</label>
+    <select id="matrix-class">
+      <option value="all">All Classes</option>
+      <option value="9A">9A</option>
+      <option value="9B">9B</option>
+    </select>
+  </div>
 
-      <p id="matrix-message">
-        Academic Matrix section coming soon.
-      </p>
-    </section>
+  <div class="form-group">
+    <label for="matrix-term">Select Term</label>
+    <select id="matrix-term">
+      <option value="Term 1">Term 1</option>
+      <option value="Term 2">Term 2</option>
+      <option value="Term 3">Term 3</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Student ID</th>
+          <th>Student Name</th>
+          <th>Class</th>
+          <th>Mathematics</th>
+          <th>English Language</th>
+          <th>Information Technology</th>
+          <th>Integrated Science</th>
+        </tr>
+      </thead>
+      <tbody id="academic-matrix-body">
+        <tr>
+          <td colspan="7">
+            Academic records will appear here.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
   </main>
 
@@ -272,7 +323,7 @@
   </footer>
 
   <!-- JavaScript Files -->
-  <script src="../js/db.js" defer></script>
+  <script src="../js/storage.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/admin.js" defer></script>
 

@@ -1,14 +1,32 @@
 
+
 /*
-  CIT2011 Web Programming – Group Project
-  Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
-  Group Members:
-    Landa Shereves – 1808195 – Friday 7–9pm
-    Talia [Surname] – [ID] – [Lab day/time]
-    Myia [Surname] – [ID] – [Lab day/time]
-    Micah [Surname] – [ID] – [Lab day/time]
-    Cobran [Surname] – [ID] – [Lab day/time]
-*/
+ * UNIVERSITY OF TECHNOLOGY, JAMAICA
+ * School of Computing and IT (SCIT)
+ *
+ * Module Code: CIT2011
+ * Module Name: Web Programming
+ * Assignment: Group Assignment – School Portal Web Application
+ * Project: Mount Alvernia High School Portal
+ * School Address: 2 Queen's Drive, Montego Bay, St. James, Jamaica
+ *
+ * Tutor: Ms. Sirisha Badhika
+ * Submission Date: November 27, 2026
+ *
+ * GROUP MEMBERS:
+ * Member 1: Landa Shereves  | 1808195 | Friday, 7–9 PM
+ * Member 2: Neve Griffiths  | 2202933 | Friday, 7–9 PM
+ * Member 3: Tavia Gabbidon  | 2502690 | Friday, 7–9 PM
+ * Member 4: Micah Hall      | 2101829 | Friday, 7–9 PM
+ * Member 5: Khalil Cobran   | 2305017 | Friday, 7–9 PM
+ *
+ * File: admin.js
+ * Owner: Member 3 – Administrative Developer
+ * Purpose: Student registration, validation, editing, deletion,
+ *          searching, filtering, and Academic Matrix management.
+ *
+ * Technologies: HTML5, CSS3, JavaScript
+ */
 
 // control access
 requireRole(["admin"]);
@@ -522,3 +540,104 @@ loadStudents();
 updateDashboard();
 displayStudents();
 clearStudentForm();
+
+
+/* ---------- Academic Matrix ---------- */
+
+// Display students' grades by class and term
+function displayAcademicMatrix() {
+  var students = getData(STUDENTS_KEY);
+  var grades = getData(GRADES_KEY);
+  var subjects = getData(SUBJECTS_KEY);
+
+  var selectedClass = document.getElementById("matrix-class").value;
+  var selectedTerm = document.getElementById("matrix-term").value;
+  var tableBody = document.getElementById("academic-matrix-body");
+
+  // Clear previous table rows
+  tableBody.innerHTML = "";
+
+  var studentCount = 0;
+
+  for (var i = 0; i < students.length; i++) {
+    var student = students[i];
+
+    // Filter students by class
+    if (selectedClass !== "all" &&
+        student.className !== selectedClass) {
+      continue;
+    }
+
+    studentCount++;
+
+    var row = document.createElement("tr");
+
+    // Student details
+    var details = [
+      student.studentId,
+      student.firstName + " " + student.lastName,
+      student.className
+    ];
+
+    for (var d = 0; d < details.length; d++) {
+      var cell = document.createElement("td");
+      cell.textContent = details[d];
+      row.appendChild(cell);
+    }
+
+    // Display grades for each subject
+    for (var s = 0; s < subjects.length; s++) {
+      var gradeCell = document.createElement("td");
+      gradeCell.textContent = "Not Graded";
+
+      for (var g = 0; g < grades.length; g++) {
+        var grade = grades[g];
+
+        if (grade.studentId === student.studentId &&
+            grade.subjectId === subjects[s].subjectId &&
+            grade.gradingTerm === selectedTerm) {
+
+          var average = (
+            Number(grade.test1) +
+            Number(grade.test2) +
+            Number(grade.assignment)
+          ) / 3;
+
+          gradeCell.textContent = average.toFixed(1) + "%";
+          break;
+        }
+      }
+
+      row.appendChild(gradeCell);
+    }
+
+    tableBody.appendChild(row);
+  }
+
+  // Message when no students match the filter
+  if (studentCount === 0) {
+    var emptyRow = document.createElement("tr");
+    var emptyCell = document.createElement("td");
+
+    emptyCell.colSpan = 7;
+    emptyCell.textContent = "No students found.";
+
+    emptyRow.appendChild(emptyCell);
+    tableBody.appendChild(emptyRow);
+  }
+}
+
+// Update the matrix when filters change
+document.getElementById("matrix-class").addEventListener(
+  "change",
+  displayAcademicMatrix
+);
+
+document.getElementById("matrix-term").addEventListener(
+  "change",
+  displayAcademicMatrix
+);
+
+// Display records when the page loads
+displayAcademicMatrix();
+

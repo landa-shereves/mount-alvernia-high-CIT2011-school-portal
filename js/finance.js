@@ -1,21 +1,32 @@
 
-/*
-  CIT2011 Web Programming – Group Project
-  Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
-  Group Members:
-    Landa Shereves – 1808195 – Friday 7–9pm
-    Talia [Surname] – [ID] – [Lab day/time]
-    Myia [Surname] – [ID] – [Lab day/time]
-    Micah [Surname] – [ID] – [Lab day/time]
-    Cobran [Surname] – [ID] – [Lab day/time]
-*/
 
 /*
-  Owner: Member 5 (Cobran) – Financial Ledger and Viewer
-  Purpose: Calculate tuition balances, record student payments,
-           determine payment status and print financial reports.
-  Requires: storage.js and auth.js must load before finance.js.
-*/
+ * UNIVERSITY OF TECHNOLOGY, JAMAICA
+ * School of Computing and IT (SCIT)
+ *
+ * Module Code: CIT2011
+ * Module Name: Web Programming
+ * Assignment: Group Assignment – School Portal Web Application
+ * Project: Mount Alvernia High School Portal
+ * School Address: 2 Queen's Drive, Montego Bay, St. James, Jamaica
+ *
+ * Tutor: Miss Sirisha Badhika
+ * Submission Date: November 27, 2026
+ *
+ * GROUP MEMBERS:
+ * Member 1: Landa Shereves  | 1808195 | Friday, 7–9 PM
+ * Member 2: Neve Griffiths  | 2202933 | Friday, 7–9 PM
+ * Member 3: Tavia Gabbidon  | 2502690 | Friday, 7–9 PM
+ * Member 4: Micah Hall      | 2101829 | Friday, 7–9 PM
+ * Member 5: Khalil Cobran   | 2305017 | Friday, 7–9 PM
+ *
+ * File: finance.js
+ * Owner: Member 5 – Financial and Reporting Engineer
+ * Purpose: Manage tuition transactions, calculate payment
+ *          balances and statuses, and generate financial reports.
+ *
+ * Technologies: HTML5, CSS3, JavaScript
+ */
 
 // ---------- Sample financial transactions ----------
 

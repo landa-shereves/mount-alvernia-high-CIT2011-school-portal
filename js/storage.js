@@ -1,22 +1,31 @@
-
 /*
- * File: db.js
- * Project: Mount Alvernia High School Portal (CIT2011 Group Assignment)
- * School: Mount Alvernia High School, 2 Queen's Drive,
- *         Montego Bay, St. James, Jamaica
- * Group members (name, ID#, lab day/time):
- *   1. Landa Shereves | 1808195 | Friday 7–9pm
- *   2. Talia [Surname] | [ID#] | [Day/Time]
- *   3. Myia [Surname] | [ID#] | [Day/Time]
- *   4. Micah [Surname] | [ID#] | [Day/Time]
- *   5. Cobran [Surname] | [ID#] | [Day/Time]
+ * UNIVERSITY OF TECHNOLOGY, JAMAICA
+ * School of Computing and IT (SCIT)
  *
- * Owner: Student 2 - Authentication & State Database Manager
- * Purpose: Shared data keys, sample data (arrays of objects) and helper
- *          functions. Other members use these keys directly and never
- *          keep separate copies of the data.
- * Load order: link this file BEFORE auth.js and any page script.
+ * Module Code: CIT2011
+ * Module Name: Web Programming
+ * Assignment: Group Assignment – School Portal Web Application
+ * Project: Mount Alvernia High School Portal
+ * School Address: 2 Queen's Drive, Montego Bay, St. James, Jamaica
+ *
+ * Tutor: Ms Sirisha Badhika
+ * Submission Date: November 27, 2026
+ *
+ * GROUP MEMBERS:
+ * Member 1: Landa Shereves  | 1808195 | Friday, 7–9 PM
+ * Member 2: Neve Griffiths  | 2202933 | Friday, 7–9 PM
+ * Member 3: Tavia Gabbidon  | 2502690 | Friday, 7–9 PM
+ * Member 4: Micah Hall      | 2101829 | Friday, 7–9 PM
+ * Member 5: Khalil Cobran   | 2305017 | Friday, 7–9 PM
+ *
+ * File: storage.js
+ * Owner: Member 2 – Authentication & State Database Manager
+ * Purpose: Define shared storage keys, initialize sample
+ *          records and provide reusable localStorage functions.
+ *
+ * Technologies: HTML5, CSS3, JavaScript
  */
+
 
 // ---------- localStorage keys (records) ----------
 var USERS_KEY = "users";

@@ -1,21 +1,33 @@
 
-/*
-  CIT2011 Web Programming – Group Project
-  Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
-  Group Members:
-    Landa Shereves – 1808195 – Friday 7–9pm
-    Talia [Surname] – [ID] – [Lab day/time]
-    Myia [Surname] – [ID] – [Lab day/time]
-    Micah [Surname] – [ID] – [Lab day/time]
-    Cobran [Surname] – [ID] – [Lab day/time]
-*/
 
 /*
-  Owner: Member 5 (Cobran) – Financial Ledger and Viewer
-  Purpose: Display student tuition records and filter them by
-           student name, ID, class, enrollment term and payment status.
-  Requires: storage.js and finance.js must load before search.js.
-*/
+ * UNIVERSITY OF TECHNOLOGY, JAMAICA
+ * School of Computing and IT (SCIT)
+ *
+ * Module Code: CIT2011
+ * Module Name: Web Programming
+ * Assignment: Group Assignment – School Portal Web Application
+ * Project: Mount Alvernia High School Portal
+ * School Address: 2 Queen's Drive, Montego Bay, St. James, Jamaica
+ *
+ * Tutor: Miss Sirisha Badhika
+ * Submission Date: November 27, 2026
+ *
+ * GROUP MEMBERS:
+ * Member 1: Landa Shereves  | 1808195 | Friday, 7–9 PM
+ * Member 2: Neve Griffiths  | 2202933 | Friday, 7–9 PM
+ * Member 3: Tavia Gabbidon  | 2502690 | Friday, 7–9 PM
+ * Member 4: Micah Hall      | 2101829 | Friday, 7–9 PM
+ * Member 5: Khalil Cobran   | 2305017 | Friday, 7–9 PM
+ *
+ * File: search.js
+ * Owner: Member 5 – Financial and Reporting Engineer
+ * Purpose: Search and filter student tuition records by
+ *          name, ID, class, enrollment term and payment status.
+ *
+ * Technologies: HTML5, CSS3, JavaScript
+ */
+
 
 // ---------- Display and filter student financial records ----------
 

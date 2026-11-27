@@ -1,19 +1,31 @@
 
 /*
-  CIT2011 Web Programming – Group Project
-  Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
-  Group Members:
-    Landa Shereves – 1808195 – Friday 7–9pm
-    Talia [Surname] – [ID] – [Lab day/time]
-    Myia [Surname] – [ID] – [Lab day/time]
-    Micah [Surname] – [ID] – [Lab day/time]
-    Cobran [Surname] – [ID] – [Lab day/time]
-
-  Owner: Member 4 (Micah) – Instructor Workflow Specialist
-  Purpose: Teacher Dashboard. Cascading subject > class filters,
-           grade entry with validation, and printable report cards.
-  Requires: storage.js and auth.js must be loaded BEFORE this file.
-*/
+ * UNIVERSITY OF TECHNOLOGY, JAMAICA
+ * School of Computing and IT (SCIT)
+ *
+ * Module Code: CIT2011
+ * Module Name: Web Programming
+ * Assignment: Group Assignment – School Portal Web Application
+ * Project: Mount Alvernia High School Portal
+ * School Address: 2 Queen's Drive, Montego Bay, St. James, Jamaica
+ *
+ * Tutor: Ms Sirisha Badhika
+ * Submission Date: November 27, 2026
+ *
+ * GROUP MEMBERS:
+ * Member 1: Landa Shereves  | 1808195 | Friday, 7–9 PM
+ * Member 2: Neve Griffiths  | 2202933 | Friday, 7–9 PM
+ * Member 3: Tavia Gabbidon  | 2502690 | Friday, 7–9 PM
+ * Member 4: Micah Hall      | 2101829 | Friday, 7–9 PM
+ * Member 5: Khalil Cobran   | 2305017 | Friday, 7–9 PM
+ *
+ * File: teacher.js
+ * Owner: Member 4 – Instructor Workflow Specialist
+ * Purpose: Manage teacher subject/class filters, grade
+ *          entry, validation and printable student report cards.
+ *
+ * Technologies: HTML5, CSS3, JavaScript
+ */
 
 // ---------- Settings ----------
 const academicYear = "2026/2027";
