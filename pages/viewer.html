@@ -1,3 +1,4 @@
+
 <!--
   CIT2011 Web Programming – Group Project
   Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
@@ -8,3 +9,303 @@
     Micah [Surname] – [ID] – [Lab day/time]
     Cobran [Surname] – [ID] – [Lab day/time]
 -->
+
+<!--
+  Owner: Member 5 (Cobran) – Financial Ledger and Viewer
+  Purpose: Read-only student tuition report with search,
+           filters and print functionality.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mount Alvernia High School | Tuition Report</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+  <!-- School Header -->
+  <header>
+    <div class="school-branding">
+      <img
+        src="../images/school-logo.jpg"
+        alt="Mount Alvernia High School Crest"
+        class="school-logo"
+      >
+      <h1>Mount Alvernia High School</h1>
+    </div>
+
+    <p class="motto"><em>Ad Astra Per Aspera</em></p>
+    <p class="school-location">
+      2 Queen's Drive, Montego Bay, St. James, Jamaica
+    </p>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="no-print">
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About Us</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="../login.html">Portal Login</a>
+  </nav>
+
+  <main>
+    <!-- Student Tuition Report -->
+    <section id="school-info">
+      <h2>Student Tuition Report</h2>
+      <p>
+        View student tuition fees, confirmed payments,
+        outstanding balances and payment statuses.
+      </p>
+
+      <p class="security-notice no-print">
+        Read-only report. Payment records cannot be
+        added or edited from this page.
+      </p>
+
+      <!-- Search and Filters -->
+      <div class="filter-row no-print">
+        <div class="filter-field">
+          <label for="search">Search by Name or ID</label>
+          <input
+            type="search"
+            id="search"
+            placeholder="Enter student name or ID"
+          >
+        </div>
+
+        <div class="filter-field">
+          <label for="classFilter">Class</label>
+          <select id="classFilter">
+            <option value="">All Classes</option>
+            <option value="9A">9A</option>
+            <option value="9B">9B</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="cohortFilter">Enrollment Term</label>
+          <select id="cohortFilter">
+            <option value="">All Cohorts</option>
+            <option value="Term 1">Term 1</option>
+            <option value="Term 2">Term 2</option>
+            <option value="Term 3">Term 3</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="statusFilter">Payment Status</label>
+          <select id="statusFilter">
+            <option value="">All Statuses</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Outstanding">Outstanding</option>
+          </select>
+        </div>
+
+        <button
+          type="button"
+          id="search-report-btn"
+          class="btn"
+        >
+          Search
+        </button>
+      </div>
+
+      <!-- Financial Report Table -->
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Student ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Class</th>
+              <th scope="col">Cohort</th>
+              <th scope="col">Tuition</th>
+              <th scope="col">Paid</th>
+              <th scope="col">Balance</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="reportTable"></tbody>
+        </table>
+      </div>
+
+      <!-- Print Report -->
+      <div class="no-print">
+        <button
+          type="button"
+          id="print-viewer-report-btn"
+          class="btn"
+        >
+          Print Report
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print">
+    <p>
+      &copy; 2026 Mount Alvernia High School.
+      2 Queen's Drive, Montego Bay, St. James.
+      CIT2011 Student Project.
+    </p>
+  </footer>
+
+  <!-- Shared scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/finance.js"></script>
+
+  <!-- Read-only report functions -->
+  <script>
+    // ---------- Load financial report ----------
+
+    function loadReport() {
+      const students = getData(STUDENTS_KEY);
+
+      const search = document
+        .getElementById("search")
+        .value
+        .toLowerCase()
+        .trim();
+
+      const classFilter =
+        document.getElementById("classFilter").value;
+
+      const cohortFilter =
+        document.getElementById("cohortFilter").value;
+
+      const statusFilter =
+        document.getElementById("statusFilter").value;
+
+      const tbody = document.getElementById("reportTable");
+
+      tbody.innerHTML = "";
+
+      let matchingStudents = 0;
+
+      students.forEach(function(student) {
+        const studentName =
+          student.firstName + " " + student.lastName;
+
+        // Use the same financial calculations as the ledger
+        const financialAccount = account(student);
+
+        // Search by name or ID
+        if (
+          search &&
+          !studentName.toLowerCase().includes(search) &&
+          !student.studentId.toLowerCase().includes(search)
+        ) {
+          return;
+        }
+
+        // Filter by class
+        if (
+          classFilter &&
+          student.className !== classFilter
+        ) {
+          return;
+        }
+
+        // Filter by enrollment term
+        if (
+          cohortFilter &&
+          student.enrollmentTerm !== cohortFilter
+        ) {
+          return;
+        }
+
+        // Filter by calculated payment status
+        if (
+          statusFilter &&
+          financialAccount.status !== statusFilter
+        ) {
+          return;
+        }
+
+        matchingStudents++;
+
+        // Create a report row
+        const row = document.createElement("tr");
+
+        const details = [
+          student.studentId,
+          studentName,
+          student.className,
+          student.enrollmentTerm,
+          "JMD " + Number(student.tuition).toLocaleString(),
+          "JMD " + financialAccount.paid.toLocaleString(),
+          "JMD " + financialAccount.balance.toLocaleString(),
+          financialAccount.status
+        ];
+
+        details.forEach(function(detail) {
+          const cell = document.createElement("td");
+          cell.textContent = detail;
+          row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
+      });
+
+      // Show a message when no records match
+      if (matchingStudents === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 8;
+        cell.textContent = "No students found";
+
+        row.appendChild(cell);
+        tbody.appendChild(row);
+      }
+    }
+
+    // ---------- Start-up ----------
+
+    document.addEventListener("DOMContentLoaded", function() {
+      // Allow viewers and administrators to access this report
+      if (!requireRole(["viewer", "admin"])) {
+        return;
+      }
+
+      // Load the report on page opening
+      loadReport();
+
+      // Search button
+      document
+        .getElementById("search-report-btn")
+        .addEventListener("click", loadReport);
+
+      // Update report as the user types
+      document
+        .getElementById("search")
+        .addEventListener("input", loadReport);
+
+      // Update report when a filter changes
+      [
+        "classFilter",
+        "cohortFilter",
+        "statusFilter"
+      ].forEach(function(id) {
+        document
+          .getElementById(id)
+          .addEventListener("change", loadReport);
+      });
+
+      // Print the financial report
+      document
+        .getElementById("print-viewer-report-btn")
+        .addEventListener("click", function() {
+          window.print();
+        });
+    });
+  </script>
+</body>
+</html>

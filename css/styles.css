@@ -1,3 +1,4 @@
+
 /*
   CIT2011 Web Programming – Group Project
   Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
@@ -9,16 +10,29 @@
     Cobran [Surname] – [ID] – [Lab day/time]
 */
 
-/* Mount Alvernia High School Portal
-   Shared Website Stylesheet
+/*
+  Mount Alvernia High School Portal
+  Shared Website Stylesheet
+
+  Owner: Member 1 – UI/UX and Core Layout
+  Purpose: Consistent layout, branding, forms, tables,
+           responsive design and printing across all pages.
 */
 
-/* General Page Styling */
+/* ---------- General Page Styling ---------- */
+
 :root {
     --primary: #253b63;
     --primary-dark: #182945;
     --light-bg: #eef2f7;
     --accent: #d4a84b;
+    --success: #2e7d32;
+    --error: #c62828;
+    --border: #cccccc;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
@@ -27,9 +41,26 @@ body {
     padding: 0;
     background-color: #f5f5f5;
     color: #333333;
+    line-height: 1.5;
 }
 
-/* Header */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Header ---------- */
+
 header {
     background-color: var(--primary);
     color: white;
@@ -37,7 +68,40 @@ header {
     padding: 25px;
 }
 
-/* Navigation */
+/* School Branding Layout */
+
+.school-branding {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.school-branding h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.school-logo {
+    width: 70px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.motto {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: var(--accent);
+}
+
+.school-location {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+/* ---------- Navigation ---------- */
+
 nav {
     background-color: var(--primary-dark);
     padding: 15px;
@@ -45,23 +109,43 @@ nav {
 }
 
 nav a {
+    display: inline-block;
     color: white;
     text-decoration: none;
     margin: 0 15px;
+    padding: 8px 12px;
+    border-radius: 5px;
 }
 
 nav a:hover {
     text-decoration: underline;
+    background-color: var(--primary);
 }
 
-/* Main Content */
+/* Active Navigation Link */
+
+nav a.active,
+nav a[aria-current="page"] {
+    background-color: white;
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+nav a.active:hover,
+nav a[aria-current="page"]:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Main Content ---------- */
+
 main {
     max-width: 1100px;
     margin: 30px auto;
     padding: 20px;
 }
 
-/* Sections */
+/* ---------- Sections ---------- */
+
 section {
     background-color: white;
     padding: 25px;
@@ -69,7 +153,13 @@ section {
     border-radius: 8px;
 }
 
-/* Footer */
+section h2 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+/* ---------- Footer ---------- */
+
 footer {
     background-color: var(--primary-dark);
     color: white;
@@ -77,7 +167,12 @@ footer {
     padding: 15px;
 }
 
-/* Portal Services Cards */
+footer p {
+    margin: 0;
+}
+
+/* ---------- Portal Services Cards ---------- */
+
 .services-container {
     display: flex;
     gap: 20px;
@@ -96,65 +191,99 @@ footer {
     color: var(--primary);
 }
 
-/* Responsive Layout */
-@media (max-width: 768px) {
-    .services-container {
-        flex-direction: column;
-    }
-}
+/* ---------- Shared Buttons ---------- */
 
-/* Responsive Layout (tablets and phones) */
-@media (max-width: 768px) {
-    .services-container {
-        flex-direction: column;
-    }
+/*
+  .btn is the reusable button class.
+  .btn-button is retained for compatibility with
+  the original dashboard files.
+*/
 
-    nav {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    nav a {
-        margin: 0;
-        padding: 8px;
-    }
-
-    main {
-        margin: 15px auto;
-        padding: 10px;
-    }
-
-    section {
-        padding: 18px;
-    }
-}
-
-/* Homepage Action Buttons */
-.btn {
+.btn,
+.btn-button {
     display: inline-block;
     background-color: var(--primary);
     color: white;
     padding: 12px 20px;
     margin-top: 15px;
-    text-decoration: none;
+    border: none;
     border-radius: 6px;
+    text-decoration: none;
+    font-size: 16px;
     font-weight: bold;
+    text-align: center;
+    line-height: 1.4;
+    cursor: pointer;
 }
 
-/* Button Hover Effect */
-.btn:hover {
+.btn:hover,
+.btn-button:hover {
     background-color: var(--primary-dark);
+    color: white;
+    text-decoration: none;
 }
 
-/* Keyboard Accessibility */
-a:focus-visible {
+.btn:disabled,
+.btn-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.small-button {
+    margin-top: 0;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+/* ---------- Keyboard Accessibility ---------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
-/* Shared Data Tables (used by all members) */
+/* ---------- Shared Forms ---------- */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background-color: white;
+    color: #333333;
+    font-size: 16px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:disabled,
+.form-group select:disabled {
+    background-color: var(--light-bg);
+    cursor: not-allowed;
+}
+
+/* ---------- Shared Data Tables ---------- */
+
 .table-wrapper {
+    width: 100%;
     overflow-x: auto;
 }
 
@@ -169,6 +298,7 @@ a:focus-visible {
     border: 1px solid #dddddd;
     padding: 12px;
     text-align: left;
+    vertical-align: middle;
 }
 
 .data-table th {
@@ -176,11 +306,16 @@ a:focus-visible {
     color: white;
 }
 
-.data-table tr:nth-child(even) {
+.data-table tbody tr:nth-child(even) {
     background-color: var(--light-bg);
 }
 
-/* Contact Form Styling */
+.data-table tbody tr:hover {
+    background-color: #e4eaf3;
+}
+
+/* ---------- Contact Form Styling ---------- */
+
 #contact-form {
     max-width: 600px;
     margin: 20px auto;
@@ -198,9 +333,8 @@ a:focus-visible {
 #contact-form textarea {
     width: 100%;
     padding: 12px;
-    border: 1px solid #cccccc;
+    border: 1px solid var(--border);
     border-radius: 5px;
-    box-sizing: border-box;
     font-family: Arial, sans-serif;
     font-size: 16px;
 }
@@ -210,6 +344,7 @@ a:focus-visible {
 }
 
 /* Contact Form Submit Button */
+
 #contact-form button {
     background-color: var(--primary);
     color: white;
@@ -225,12 +360,8 @@ a:focus-visible {
     background-color: var(--primary-dark);
 }
 
-#contact-form button:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-}
-
 /* Contact Form Confirmation Message */
+
 #form-message {
     margin-top: 15px;
     font-weight: bold;
@@ -238,77 +369,451 @@ a:focus-visible {
     text-align: center;
 }
 
-/* Responsive Contact Form */
+#form-message.success,
+#payment-message.success {
+    color: var(--success);
+}
+
+#form-message.error,
+#payment-message.error {
+    color: var(--error);
+}
+
+/* ---------- Login Page ---------- */
+
+#login-section {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 30px;
+    border: 1px solid #e0e5eb;
+    box-shadow: 0 5px 20px rgba(24, 41, 69, 0.08);
+}
+
+#login-section h2 {
+    text-align: center;
+}
+
+#login-section > p {
+    text-align: center;
+}
+
+#loginForm {
+    margin-top: 25px;
+}
+
+#loginForm .btn {
+    width: 100%;
+}
+
+#loginError {
+    color: var(--error);
+    font-weight: bold;
+    margin-top: 15px;
+    text-align: center;
+    min-height: 20px;
+}
+
+.demo-accounts {
+    background-color: var(--light-bg);
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.demo-accounts h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.demo-accounts p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.security-notice {
+    background-color: #fff8e6;
+    color: #765a16;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* ---------- Admin Dashboard ---------- */
+
+#student-form {
+    max-width: 800px;
+}
+
+#student-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#student-form input,
+#student-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#student-form input[readonly] {
+    background-color: var(--light-bg);
+}
+
+#student-form .btn,
+#student-form .btn-button {
+    width: auto;
+    margin-right: 10px;
+}
+
+#student-search,
+#cohort-filter {
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#student-table-body button {
+    margin: 3px;
+}
+
+/* Admin Summary Counts */
+
+#total-students,
+#active-students,
+#inactive-students {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* ---------- Validation Messages ---------- */
+
+.field-error,
+.error-message {
+    display: block;
+    color: var(--error);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.input-invalid {
+    border-color: var(--error) !important;
+    background-color: #fdecea;
+}
+
+#payment-message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* ---------- Cascading Filters ---------- */
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.filter-field {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.filter-field select,
+.filter-field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: white;
+}
+
+.filter-row > .btn,
+.filter-row > .btn-button {
+    margin-top: 0;
+}
+
+/* ---------- Teacher Grade Entry ---------- */
+
+.grade-input {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#grade-message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#grade-message.success {
+    color: var(--success);
+}
+
+#grade-message.error {
+    color: var(--error);
+}
+
+/* ---------- Report Card ---------- */
+
+.report-card {
+    border: 2px solid var(--primary);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.report-card h2 {
+    text-align: center;
+}
+
+.overall-result {
+    font-weight: bold;
+    margin-top: 15px;
+    color: var(--primary);
+}
+
+/* ---------- Financial Ledger and Viewer ---------- */
+
+#school-info .filter-row {
+    margin: 20px 0;
+}
+
+#payment-entry {
+    max-width: 800px;
+}
+
+#ledger-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+#ledger-actions h2 {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+#ledger-actions .btn {
+    margin-top: 0;
+}
+
+/* ---------- Responsive Layout ---------- */
+
+/* Tablets and Phones */
+
+@media (max-width: 768px) {
+
+    .services-container {
+        flex-direction: column;
+    }
+
+    .school-branding h1 {
+        font-size: 22px;
+    }
+
+    .school-logo {
+        width: 60px;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    main {
+        margin: 15px auto;
+        padding: 10px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .filter-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .filter-row > .btn,
+    .filter-row > .btn-button {
+        width: 100%;
+    }
+
+    .grade-input {
+        width: 70px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 9px;
+        font-size: 14px;
+    }
+}
+
+/* Small Phones */
+
 @media (max-width: 600px) {
+
+    header {
+        padding: 20px 12px;
+    }
+
+    .school-branding {
+        gap: 10px;
+    }
+
+    .school-branding h1 {
+        font-size: 18px;
+    }
+
+    .school-logo {
+        width: 48px;
+    }
+
+    #login-section {
+        margin: 15px auto;
+        padding: 20px;
+    }
+
     #contact-form {
         width: 100%;
         margin: 15px auto;
     }
 
-    #contact-form input,
-    #contact-form select,
-    #contact-form textarea,
     #contact-form button {
-        max-width: 100%;
-        box-sizing: border-box;
+        width: 100%;
     }
 
-    #contact-form button {
+    #student-form .btn,
+    #student-form .btn-button {
+        width: 100%;
+    }
+
+    #ledger-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #ledger-actions .btn {
         width: 100%;
     }
 }
 
-/* Active Navigation Link */
-nav a.active {
-    background-color: #ffffff;
-    color: var(--primary-dark);
-    padding: 8px 12px;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-/* School Branding Layout */
-.school-branding {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-.school-logo {
-    width: 70px;
-    height: auto;
-    margin: 0;
-}
-
-.motto {
-    margin: 0;
-    font-size: 15px;
-    color: var(--accent);
-}
-
-.school-location {
-    margin: 10px 0 0;
-    font-size: 14px;
-}
-
-#form-message.success {
-    color: #2e7d32;
-}
-
-#form-message.error {
-    color: #c62828;
-}
+/* ---------- Printing ---------- */
 
 @media print {
-    nav,
-    footer,
-    .btn,
-    button {
-        display: none;
+
+    @page {
+        margin: 15mm;
     }
 
     body {
         background-color: white;
+        color: black;
+        font-size: 12px;
+    }
+
+    main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    section {
+        padding: 0;
+        margin-bottom: 15px;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    nav,
+    footer,
+    .no-print,
+    button {
+        display: none !important;
+    }
+
+    .table-wrapper {
+        overflow: visible;
+    }
+
+    .data-table {
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .data-table th,
+    .data-table td {
+        border: 1px solid #777777;
+        padding: 6px;
+        font-size: 11px;
+    }
+
+    .data-table th {
+        background-color: #eeeeee;
+        color: black;
+    }
+
+    .data-table tr {
+        break-inside: avoid;
+    }
+
+    /* Teacher Dashboard: print only the report card */
+
+    body:has(#teacher-welcome) header,
+    body:has(#teacher-welcome) #teacher-welcome,
+    body:has(#teacher-welcome) #class-selection,
+    body:has(#teacher-welcome) #grade-entry {
+        display: none !important;
+    }
+
+    body:has(#teacher-welcome) #report-card-section:not([hidden]) {
+        display: block !important;
+    }
+
+    .report-card {
+        border: none;
+        padding: 0;
+    }
+
+    /* Ledger: hide payment entry and report controls */
+
+    #payment-entry,
+    #ledger-actions {
+        display: none !important;
+    }
+
+    #school-info .filter-row {
+        display: none !important;
     }
 }

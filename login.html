@@ -1,10 +1,110 @@
-<!--
-  CIT2011 Web Programming – Group Project
-  Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
-  Group Members:
-    Landa Shereves – 1808195 – Friday 7–9pm
-    Talia [Surname] – [ID] – [Lab day/time]
-    Myia [Surname] – [ID] – [Lab day/time]
-    Micah [Surname] – [ID] – [Lab day/time]
-    Cobran [Surname] – [ID] – [Lab day/time]
--->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mount Alvernia High School | Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- School Header -->
+  <header>
+    <div class="school-branding">
+      <img
+        src="images/school-logo.jpg"
+        alt="Mount Alvernia High School Crest"
+        class="school-logo"
+      >
+      <h1>Mount Alvernia High School</h1>
+    </div>
+
+    <p class="motto"><em>Ad Astra Per Aspera</em></p>
+    <p class="school-location">
+      2 Queen's Drive, Montego Bay, St. James, Jamaica
+    </p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="login.html" class="active" aria-current="page">
+      Portal Login
+    </a>
+  </nav>
+
+  <main>
+    <!-- Login Form -->
+    <section id="login-section">
+      <h2>Welcome Back</h2>
+      <p>Sign in to access your school dashboard.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            minlength="3"
+            maxlength="32"
+            pattern="[A-Za-z0-9._-]+"
+            placeholder="Enter your username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            minlength="8"
+            maxlength="128"
+            placeholder="Enter your password"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn">
+          Sign In
+        </button>
+
+        <p id="loginError" role="alert" aria-live="polite"></p>
+      </form>
+
+      <!-- Demonstration Accounts -->
+      <div class="demo-accounts">
+        <h3>Demo Accounts</h3>
+        <p><strong>Administrator:</strong> admin1 / Admin@123</p>
+        <p><strong>Teacher:</strong> teacher1 / Teacher@123</p>
+        <p><strong>Viewer:</strong> viewer1 / Viewer@123</p>
+      </div>
+
+      <p class="security-notice">
+        This is a browser-only demonstration. Stored credentials
+        and client-side role checks are not production security.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      &copy; 2026 Mount Alvernia High School.
+      2 Queen's Drive, Montego Bay, St. James.
+      CIT2011 Student Project.
+    </p>
+  </footer>
+
+  <!-- Shared Storage and Authentication -->
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+
 <!--
   CIT2011 Web Programming – Group Project
   Mount Alvernia High School, 2 Queen's Drive, Montego Bay, St. James
@@ -8,3 +9,204 @@
     Micah [Surname] – [ID] – [Lab day/time]
     Cobran [Surname] – [ID] – [Lab day/time]
 -->
+
+<!--
+  Owner: Member 5 (Cobran) – Financial Ledger and Viewer
+  Purpose: Display student tuition balances, filter financial records,
+           record payments and print financial reports.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mount Alvernia High School | Student Tuition Ledger</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+  <!-- School Header -->
+  <header>
+    <div class="school-branding">
+      <img
+        src="../images/school-logo.jpg"
+        alt="Mount Alvernia High School Crest"
+        class="school-logo"
+      >
+      <h1>Mount Alvernia High School</h1>
+    </div>
+
+    <p class="motto"><em>Ad Astra Per Aspera</em></p>
+    <p class="school-location">
+      2 Queen's Drive, Montego Bay, St. James, Jamaica
+    </p>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="no-print">
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About Us</a>
+    <a href="../contact.html">Contact Us</a>
+    <a href="../login.html">Portal Login</a>
+  </nav>
+
+  <main>
+    <!-- Student Tuition Ledger -->
+    <section id="school-info">
+      <h2>Student Tuition Ledger</h2>
+      <p>
+        Search and filter student financial records to view
+        tuition fees, payments and outstanding balances.
+      </p>
+
+      <!-- Search and Filters -->
+      <div class="filter-row no-print">
+        <div class="filter-field">
+          <label for="search">Search by Name or ID</label>
+          <input
+            type="search"
+            id="search"
+            placeholder="Enter student name or ID"
+          >
+        </div>
+
+        <div class="filter-field">
+          <label for="classFilter">Class</label>
+          <select id="classFilter">
+            <option value="">All Classes</option>
+            <option value="9A">9A</option>
+            <option value="9B">9B</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="cohortFilter">Enrollment Term</label>
+          <select id="cohortFilter">
+            <option value="">All Cohorts</option>
+            <option value="Term 1">Term 1</option>
+            <option value="Term 2">Term 2</option>
+            <option value="Term 3">Term 3</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="statusFilter">Payment Status</label>
+          <select id="statusFilter">
+            <option value="">All Statuses</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Outstanding">Outstanding</option>
+          </select>
+        </div>
+
+        <button
+          type="button"
+          id="search-btn"
+          class="btn"
+          onclick="displayStudents()"
+        >
+          Search
+        </button>
+      </div>
+
+      <!-- Student Financial Records -->
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Student ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Class</th>
+              <th scope="col">Cohort</th>
+              <th scope="col">Tuition</th>
+              <th scope="col">Paid</th>
+              <th scope="col">Balance</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="students"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Payment Entry -->
+    <section id="payment-entry" class="no-print">
+      <h2>Add Payment</h2>
+      <p>Record a tuition payment for a registered student.</p>
+
+      <div class="form-group">
+        <label for="studentId">Select Student</label>
+        <select id="studentId" required>
+          <option value="">Select a student</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Payment Amount (JMD)</label>
+        <input
+          type="number"
+          id="amount"
+          placeholder="Enter payment amount"
+          min="0.01"
+          step="0.01"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="paymentStatus">Payment Status</label>
+        <select id="paymentStatus">
+          <option value="Confirmed">Confirmed</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        id="add-payment-btn"
+        class="btn"
+        onclick="addPayment()"
+      >
+        Add Payment
+      </button>
+
+      <p id="payment-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Report Actions -->
+    <section id="ledger-actions" class="no-print">
+      <h2>Financial Reports</h2>
+
+      <button
+        type="button"
+        id="print-report-btn"
+        class="btn"
+        onclick="printReport()"
+      >
+        Print Report
+      </button>
+
+      <a href="viewer.html" class="btn">
+        View Only Report
+      </a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print">
+    <p>
+      &copy; 2026 Mount Alvernia High School.
+      2 Queen's Drive, Montego Bay, St. James.
+      CIT2011 Student Project.
+    </p>
+  </footer>
+
+  <!-- Shared scripts must load before the financial modules -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/finance.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+</html>
