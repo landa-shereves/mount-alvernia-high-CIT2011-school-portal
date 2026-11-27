@@ -8,3 +8,98 @@
     Micah [Surname] – [ID] – [Lab day/time]
     Cobran [Surname] – [ID] – [Lab day/time]
 -->
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mount Alvernia High School | Ledger</title>
+        <link rel="stylesheet" href="../css/styles.css" />
+    </head>
+    <body>
+        <!-- School Header -->
+        <header>
+            <div class="school-branding">
+                <img
+                    src="../images/school-logo.jpg"
+                    alt="Mount Alvernia High School Crest"
+                    class="school-logo"
+                />
+                <h1>Mount Alvernia High School</h1>
+                <p class="motto"><em>Ad Astra Per Aspera</em></p>
+            </div>
+            <p class="school-location">Montego Bay, St. James, Jamaica</p>
+        </header>
+	 <nav>
+            <a href="index.html" class="active" aria-current="page">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="login.html">Portal Login</a>
+        </nav>
+
+            <section id="school-info">
+
+	<h2>Student Tuition Ledger</h2>
+	  <input type="text" id="search" placeholder="Search by Name or ID">
+
+	    <select id="classFilter" class="btn">
+    		<option value="">All Classes</option>
+		<option value="9A">9A</option>
+    		<option value="9B">9B</option>
+	    </select>
+
+	    <select id="cohortFilter" class="btn">
+    		<option value="">All Cohorts</option>
+    		<option value="Term 1">Term 1</option>
+    		<option value="Term 2">Term 2</option>
+   		<option value="Term 3">Term 3</option>
+	    </select>
+
+	    <select id="statusFilter" class="btn">
+   		<option value="">All Statuses</option>
+   		<option value="Paid">Paid</option>
+    		<option value="Pending">Pending</option>
+    		<option value="Outstanding">Outstanding</option>
+	    </select>
+
+	<button onclick="displayStudents()" class="btn">Search</button>
+
+
+	<table class="data-table">
+    	  <thead>
+	    <tr>
+            	<th>Student ID</th>
+            	<th>Name</th>
+            	<th>Class</th>
+           	<th>Cohort</th>
+            	<th>Tuition</th>
+            	<th>Paid</th>
+            	<th>Balance</th>
+            	<th>Status</th>
+	    </tr>
+          </thead>
+	 <tbody id="students"></tbody>
+	</table>
+
+	<h2>Add Payment</h2>
+
+	<select id="studentId" class="btn"></select>
+	<input type="number" id="amount" class="" placeholder="Amount">
+
+	<select id="paymentStatus" class="btn">
+    	   <option value="Confirmed">Confirmed</option>
+    	   <option value="Pending">Pending</option>
+	</select>
+
+<button onclick="addPayment()" class="btn">Add Payment</button>
+
+<div><button onclick="printReport()" class="btn">Print Report</button></div>
+<div><a href="viewer.html" class="btn">View Only Report</a></div>
+
+	<script src="../js/finance.js"></script>
+	<script src="../js/search.js"></script>
+
+
+</body>
+</html>

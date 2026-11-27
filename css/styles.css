@@ -312,3 +312,118 @@ nav a.active {
         background-color: white;
     }
 }
+
+/* Generic button for <button> elements (the .btn class is for links) */
+.btn-button {
+	background-color: var(--primary);
+	color: white;
+	padding: 12px 20px;
+	margin-top: 15px;
+	border: none;
+	border-radius: 6px;
+	font-size: 16px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.btn-button:hover {
+	background-color: var(--primary-dark);
+}
+
+.btn-button:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+}
+
+.small-button {
+	margin-top: 0;
+	padding: 6px 12px;
+	font-size: 14px;
+}
+
+/* Cascading filters */
+.filter-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+
+.filter-field {
+	flex: 1;
+	min-width: 200px;
+}
+
+.filter-field label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: bold;
+}
+
+.filter-field select {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #cccccc;
+	border-radius: 5px;
+	font-size: 16px;
+	box-sizing: border-box;
+}
+
+/* Grade entry */
+.grade-input {
+	width: 80px;
+	padding: 8px;
+	border: 1px solid #cccccc;
+	border-radius: 5px;
+	font-size: 16px;
+	box-sizing: border-box;
+}
+
+.input-invalid {
+	border-color: #c62828;
+	background-color: #fdecea;
+}
+
+.field-error {
+	display: block;
+	color: #c62828;
+	font-size: 13px;
+	margin-top: 4px;
+}
+
+#grade-message {
+	margin-top: 15px;
+	font-weight: bold;
+}
+
+#grade-message.success {
+	color: #2e7d32;
+}
+
+#grade-message.error {
+	color: #c62828;
+}
+
+/* Report card */
+.report-card {
+	border: 2px solid var(--primary);
+	padding: 20px;
+	border-radius: 8px;
+}
+
+.overall-result {
+	font-weight: bold;
+	margin-top: 15px;
+}
+
+/* Printing: only the report card should appear */
+@media print {
+	.no-print,
+	#teacher-welcome,
+	header {
+		display: none;
+	}
+
+	#report-card-section {
+		box-shadow: none;
+	}
+}
