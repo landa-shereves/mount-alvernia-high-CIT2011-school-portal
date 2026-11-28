@@ -151,9 +151,10 @@
         <label for="enrollment-term">Enrollment Cohort</label>
         <select id="enrollment-term" required>
           <option value="">Select Term</option>
-          <option value="term1">Term 1</option>
-          <option value="term2">Term 2</option>
-          <option value="term3">Term 3</option>
+          <option value="">Select Term</option>
+          <option value="Term 1">Term 1</option>
+          <option value="Term 2">Term 2</option>
+          <option value="Term 3">Term 3</option>
         </select>
         <small
           id="enrollment-term-error"
@@ -226,9 +227,10 @@
       </label>
       <select id="cohort-filter">
         <option value="all">All Cohorts</option>
-        <option value="term1">Term 1</option>
-        <option value="term2">Term 2</option>
-        <option value="term3">Term 3</option>
+       <option value="">Select Term</option>
+        <option value="Term 1">Term 1</option>
+        <option value="Term 2">Term 2</option>
+        <option value="Term 3">Term 3</option>
       </select>
 
       <!-- Student Table -->
@@ -262,71 +264,99 @@
 
     </section>
 
+    <!-- Academic Matrix -->
+        <section id="academic-matrix">
 
-<!-- Academic Matrix -->
-<section id="academic-matrix" class="dashboard-section">
-  <h2>Academic Matrix</h2>
-  <p>
-    View and manage student academic results
-    by class, subject and grading term.
-  </p>
+            <h2>Academic Matrix</h2>
 
-  <div class="form-group">
-    <label for="matrix-class">Select Class</label>
-    <select id="matrix-class">
-      <option value="all">All Classes</option>
-      <option value="9A">9A</option>
-      <option value="9B">9B</option>
-    </select>
-  </div>
+            <p>
+                Manage and view academic records for registered students.
+            </p>
 
-  <div class="form-group">
-    <label for="matrix-term">Select Term</label>
-    <select id="matrix-term">
-      <option value="Term 1">Term 1</option>
-      <option value="Term 2">Term 2</option>
-      <option value="Term 3">Term 3</option>
-    </select>
-  </div>
+            <p>
+                The Academic Matrix will display student grades
+                across their assigned subjects and academic terms.
+            </p>
 
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Student ID</th>
-          <th>Student Name</th>
-          <th>Class</th>
-          <th>Mathematics</th>
-          <th>English Language</th>
-          <th>Information Technology</th>
-          <th>Integrated Science</th>
-        </tr>
-      </thead>
-      <tbody id="academic-matrix-body">
-        <tr>
-          <td colspan="7">
-            Academic records will appear here.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+            <div class="matrix-filters">
+                <div class="matrix-filter-field">
+                    <label for="matrix-year">Academic Year</label>
+                    <select id="matrix-year">
+                        <option value="=2026/2027">2026/2027</option>
+                    </select>
+                </div>
 
-  </main>
+                <div class="matrix-filter-field">
+                    <label for="matrix-term">Academic Term</label>
+                    <select id="matrix-term">
+                        <option value="">All Terms</option>
+                        <option value="Term 1"> Term 1</option>
+                        <option value="Term 2"> Term 2</option>
+                        <option value="Term 3"> Term 3</option>
 
-  <!-- Footer -->
-  <footer>
-    <p>
-      &copy; 2026 Mount Alvernia High School.
-      CIT2011 Student Project.
-    </p>
-  </footer>
+                    </select>
+                </div>
 
-  <!-- JavaScript Files -->
-  <script src="../js/storage.js" defer></script>
-  <script src="../js/auth.js" defer></script>
-  <script src="../js/admin.js" defer></script>
+                <div class="matrix-filter-field">
+                    <label for="matrix-class">Class </label>
+                    <select id="matrix-class">
+                        <option value="">All Classes</option>
+                        <option value="9A">9A</option>
+                        <option value="9B">9B</option>
+                    </select>
+                </div>
 
-</body>
+                <div class="matrix-filter-field">
+                    <label for="matrix-subject">Subject </label>
+                    <select id="matrix-subject">
+                        <option value="">All subjects</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- academic table -->
+             <h3>Sudent Academic Records</h3>
+             <div class="table-wrapper">
+             <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Class</th>
+                        <th>Subject</th>
+                        <th>Reporting Term</th>
+                        <th>Test 1</th>
+                        <th>Test 2</th>
+                        <th>Assignment</th>
+                        <th>Average</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+
+                <tbody id="matrix-table-body">
+                    <!-- javascript filled -->
+                </tbody>
+             </table>
+             </div>
+
+             <p id="matrix-message">
+                No academic records available
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mount Alvernia High School</p>
+    </footer>
+
+    <script src="../js/db.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/admin.js" defer></script>
+    
+
+
+    </body>
 </html>
