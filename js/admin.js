@@ -542,102 +542,163 @@ displayStudents();
 clearStudentForm();
 
 
+
 /* ---------- Academic Matrix ---------- */
 
-// Display students' grades by class and term
+// Academic Matrix elements
+const matrixYear = document.getElementById("matrix-year");
+const matrixTerm = document.getElementById("matrix-term");
+const matrixClass = document.getElementById("matrix-class");
+const matrixSubject = document.getElementById("matrix-subject");
+const matrixTableBody = document.getElementById("matrix-table-body");
+const matrixMessage = document.getElementById("matrix-message");
+
+// Retrieve an array safely from storage
+function getMatrixRecords(storageKey) {
+  const records = getData(storageKey);
+  return Array.isArray(records) ? records : [];
+}
+
+// Display subject names in the Subject filter
+function loadMatrixSubjects() {
+  const subjects = getMatrixRecords(SUBJECTS_KEY);
+
+  matrixSubject.innerHTML = '<option value="">All Subjects</option>';
+
+  subjects.forEach(function(subject) {
+    const option = document.createElement("option");
+
+    option.value = subject.subjectId;
+    option.textContent =
+      subject.subjectName ||
+      subject.name ||
+      subject.subjectId;
+
+    matrixSubject.appendChild(option);
+  });
+}
+
+// Convert average marks into letter grades
+function getMatrixLetterGrade(average) {
+  if (average >= 80) return "A";
+  if (average >= 70) return "B";
+  if (average >= 60) return "C";
+  if (average >= 50) return "D";
+  return "F";
+}
+
+// Populate the Academic Matrix
 function displayAcademicMatrix() {
-  var students = getData(STUDENTS_KEY);
-  var grades = getData(GRADES_KEY);
-  var subjects = getData(SUBJECTS_KEY);
+  const matrixStudents = getMatrixRecords(STUDENTS_KEY);
+  const grades = getMatrixRecords(GRADES_KEY);
+  const subjects = getMatrixRecords(SUBJECTS_KEY);
 
-  var selectedClass = document.getElementById("matrix-class").value;
-  var selectedTerm = document.getElementById("matrix-term").value;
-  var tableBody = document.getElementById("academic-matrix-body");
+  const selectedYear = matrixYear.value;
+  const selectedTerm = matrixTerm.value;
+  const selectedClass = matrixClass.value;
+  const selectedSubject = matrixSubject.value;
 
-  // Clear previous table rows
-  tableBody.innerHTML = "";
+  // Clear existing rows
+  matrixTableBody.innerHTML = "";
 
-  var studentCount = 0;
+  let recordCount = 0;
 
-  for (var i = 0; i < students.length; i++) {
-    var student = students[i];
+  grades.forEach(function(grade) {
+    const student = matrixStudents.find(function(item) {
+      return item.studentId === grade.studentId;
+    });
 
-    // Filter students by class
-    if (selectedClass !== "all" &&
-        student.className !== selectedClass) {
-      continue;
-    }
+    // Ignore records without a registered student
+    if (!student) return;
 
-    studentCount++;
+    // Apply selected filters
+    if (selectedYear &&
+        grade.academicYear !== selectedYear) return;
 
-    var row = document.createElement("tr");
+    if (selectedTerm &&
+        grade.gradingTerm !== selectedTerm) return;
 
-    // Student details
-    var details = [
+    if (selectedClass &&
+        student.className !== selectedClass) return;
+
+    if (selectedSubject &&
+        grade.subjectId !== selectedSubject) return;
+
+    // Find subject details
+    const subject = subjects.find(function(item) {
+      return item.subjectId === grade.subjectId;
+    });
+
+    const subjectName = subject
+      ? (subject.subjectName || subject.name || subject.subjectId)
+      : grade.subjectId;
+
+    // Calculate average
+    const test1 = Number(grade.test1);
+    const test2 = Number(grade.test2);
+    const assignment = Number(grade.assignment);
+
+    const hasAllMarks =
+      grade.test1 !== null &&
+      grade.test1 !== undefined &&
+      grade.test1 !== "" &&
+      grade.test2 !== null &&
+      grade.test2 !== undefined &&
+      grade.test2 !== "" &&
+      grade.assignment !== null &&
+      grade.assignment !== undefined &&
+      grade.assignment !== "" &&
+      [test1, test2, assignment].every(Number.isFinite);
+
+    const average = hasAllMarks
+      ? (test1 + test2 + assignment) / 3
+      : null;
+
+    const letterGrade = average === null
+      ? "Pending"
+      : getMatrixLetterGrade(average);
+
+    const row = document.createElement("tr");
+
+    const values = [
       student.studentId,
       student.firstName + " " + student.lastName,
-      student.className
+      student.className,
+      subjectName,
+      grade.gradingTerm || "Not Specified",
+      grade.test1 ?? "Pending",
+      grade.test2 ?? "Pending",
+      grade.assignment ?? "Pending",
+      average === null ? "Pending" : average.toFixed(1) + "%",
+      letterGrade
     ];
 
-    for (var d = 0; d < details.length; d++) {
-      var cell = document.createElement("td");
-      cell.textContent = details[d];
+    values.forEach(function(value) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
       row.appendChild(cell);
-    }
+    });
 
-    // Display grades for each subject
-    for (var s = 0; s < subjects.length; s++) {
-      var gradeCell = document.createElement("td");
-      gradeCell.textContent = "Not Graded";
+    matrixTableBody.appendChild(row);
+    recordCount++;
+  });
 
-      for (var g = 0; g < grades.length; g++) {
-        var grade = grades[g];
-
-        if (grade.studentId === student.studentId &&
-            grade.subjectId === subjects[s].subjectId &&
-            grade.gradingTerm === selectedTerm) {
-
-          var average = (
-            Number(grade.test1) +
-            Number(grade.test2) +
-            Number(grade.assignment)
-          ) / 3;
-
-          gradeCell.textContent = average.toFixed(1) + "%";
-          break;
-        }
-      }
-
-      row.appendChild(gradeCell);
-    }
-
-    tableBody.appendChild(row);
-  }
-
-  // Message when no students match the filter
-  if (studentCount === 0) {
-    var emptyRow = document.createElement("tr");
-    var emptyCell = document.createElement("td");
-
-    emptyCell.colSpan = 7;
-    emptyCell.textContent = "No students found.";
-
-    emptyRow.appendChild(emptyCell);
-    tableBody.appendChild(emptyRow);
+  // Show message when no grades match
+  if (recordCount === 0) {
+    matrixMessage.textContent = "No academic records available.";
+    matrixMessage.hidden = false;
+  } else {
+    matrixMessage.hidden = true;
   }
 }
 
-// Update the matrix when filters change
-document.getElementById("matrix-class").addEventListener(
-  "change",
-  displayAcademicMatrix
-);
+// Refresh table when filters change
+matrixYear.addEventListener("change", displayAcademicMatrix);
+matrixTerm.addEventListener("change", displayAcademicMatrix);
+matrixClass.addEventListener("change", displayAcademicMatrix);
+matrixSubject.addEventListener("change", displayAcademicMatrix);
 
-document.getElementById("matrix-term").addEventListener(
-  "change",
-  displayAcademicMatrix
-);
-
-// Display records when the page loads
+// Initialize Academic Matrix
+loadMatrixSubjects();
 displayAcademicMatrix();
 

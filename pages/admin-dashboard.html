@@ -27,7 +27,6 @@
   Technologies: HTML5, CSS3, JavaScript
 -->
 
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -74,7 +73,7 @@
 
     <!-- Dashboard Overview -->
     <section id="dashboard-overview">
-      <h2>Welcome, <span id="admin-name"></span></h2>
+      <h2>Welcome, <span id="admin-name">School Administrator</span></h2>
       <p>Manage student records and academic information.</p>
 
       <div class="services-container">
@@ -151,7 +150,6 @@
         <label for="enrollment-term">Enrollment Cohort</label>
         <select id="enrollment-term" required>
           <option value="">Select Term</option>
-          <option value="">Select Term</option>
           <option value="Term 1">Term 1</option>
           <option value="Term 2">Term 2</option>
           <option value="Term 3">Term 3</option>
@@ -227,7 +225,6 @@
       </label>
       <select id="cohort-filter">
         <option value="all">All Cohorts</option>
-       <option value="">Select Term</option>
         <option value="Term 1">Term 1</option>
         <option value="Term 2">Term 2</option>
         <option value="Term 3">Term 3</option>
@@ -265,98 +262,99 @@
     </section>
 
     <!-- Academic Matrix -->
-        <section id="academic-matrix">
+    <section id="academic-matrix">
 
-            <h2>Academic Matrix</h2>
+      <h2>Academic Matrix</h2>
 
-            <p>
-                Manage and view academic records for registered students.
-            </p>
+      <p>
+        Manage and view academic records for registered students.
+      </p>
 
-            <p>
-                The Academic Matrix will display student grades
-                across their assigned subjects and academic terms.
-            </p>
+      <p>
+        The Academic Matrix will display student grades
+        across their assigned subjects and academic terms.
+      </p>
 
-            <div class="matrix-filters">
-                <div class="matrix-filter-field">
-                    <label for="matrix-year">Academic Year</label>
-                    <select id="matrix-year">
-                        <option value="=2026/2027">2026/2027</option>
-                    </select>
-                </div>
+      <div class="matrix-filters">
 
-                <div class="matrix-filter-field">
-                    <label for="matrix-term">Academic Term</label>
-                    <select id="matrix-term">
-                        <option value="">All Terms</option>
-                        <option value="Term 1"> Term 1</option>
-                        <option value="Term 2"> Term 2</option>
-                        <option value="Term 3"> Term 3</option>
+        <div class="matrix-filter-field">
+          <label for="matrix-year">Academic Year</label>
+          <select id="matrix-year">
+            <option value="2026/2027">2026/2027</option>
+          </select>
+        </div>
 
-                    </select>
-                </div>
+        <div class="matrix-filter-field">
+          <label for="matrix-term">Academic Term</label>
+          <select id="matrix-term">
+            <option value="">All Terms</option>
+            <option value="Term 1">Term 1</option>
+            <option value="Term 2">Term 2</option>
+            <option value="Term 3">Term 3</option>
+          </select>
+        </div>
 
-                <div class="matrix-filter-field">
-                    <label for="matrix-class">Class </label>
-                    <select id="matrix-class">
-                        <option value="">All Classes</option>
-                        <option value="9A">9A</option>
-                        <option value="9B">9B</option>
-                    </select>
-                </div>
+        <div class="matrix-filter-field">
+          <label for="matrix-class">Class</label>
+          <select id="matrix-class">
+            <option value="">All Classes</option>
+            <option value="9A">9A</option>
+            <option value="9B">9B</option>
+          </select>
+        </div>
 
-                <div class="matrix-filter-field">
-                    <label for="matrix-subject">Subject </label>
-                    <select id="matrix-subject">
-                        <option value="">All subjects</option>
-                    </select>
-                </div>
+        <div class="matrix-filter-field">
+          <label for="matrix-subject">Subject</label>
+          <select id="matrix-subject">
+            <option value="">All Subjects</option>
+          </select>
+        </div>
 
-            </div>
+      </div>
 
-            <!-- academic table -->
-             <h3>Sudent Academic Records</h3>
-             <div class="table-wrapper">
-             <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Student ID</th>
-                        <th>Student Name</th>
-                        <th>Class</th>
-                        <th>Subject</th>
-                        <th>Reporting Term</th>
-                        <th>Test 1</th>
-                        <th>Test 2</th>
-                        <th>Assignment</th>
-                        <th>Average</th>
-                        <th>Grade</th>
-                    </tr>
-                </thead>
+      <!-- Academic Records Table -->
+      <h3>Student Academic Records</h3>
 
-                <tbody id="matrix-table-body">
-                    <!-- javascript filled -->
-                </tbody>
-             </table>
-             </div>
+      <div class="table-wrapper">
+        <table class="data-table">
 
-             <p id="matrix-message">
-                No academic records available
-            </p>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Student Name</th>
+              <th>Class</th>
+              <th>Subject</th>
+              <th>Reporting Term</th>
+              <th>Test 1</th>
+              <th>Test 2</th>
+              <th>Assignment</th>
+              <th>Average</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
 
-        </section>
+          <tbody id="matrix-table-body">
+            <!-- Records populated by JavaScript -->
+          </tbody>
 
-    </main>
+        </table>
+      </div>
 
-    <footer>
-        <p>&copy; 2026 Mount Alvernia High School</p>
-    </footer>
+      <p id="matrix-message">
+        No academic records available
+      </p>
 
-    <script src="../js/db.js" defer></script>
-    <script src="../js/auth.js" defer></script>
-    <script src="../js/admin.js" defer></script>
-    
+    </section>
 
+  </main>
 
-    </body>
+  <footer>
+    <p>&copy; 2026 Mount Alvernia High School</p>
+  </footer>
+
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+
+</body>
 </html>
